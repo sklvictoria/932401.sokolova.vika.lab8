@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoomStore | New Favorites</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">✦ RoomStore</div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Поиск товаров..." aria-label="Поиск товаров">
+        </div>
+        <div class="user-actions">
+            <div class="action-item" id="favToggle" role="button" tabindex="0">Избранное <span class="badge" id="favCount">0</span></div>
+            <div class="action-item" id="cartToggle" role="button" tabindex="0">Корзина</div>
+        </div>
+    </header>
+
+    <main class="layout">
+        <!-- Сайдбар фильтров -->
+        <aside class="sidebar">
+            <button class="btn-wine" id="openModalBtn">＋ Добавить товар</button>
+
+            <h3>Фильтры</h3>
+
+            <div class="filter-group">
+                <label for="categorySelect">Категория</label>
+                <select id="categorySelect">
+                    <option value="">Все категории</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>Цена ($)</label>
+                <div class="price-range">
+                    <input type="number" id="minPrice" placeholder="От" min="0">
+                    <input type="number" id="maxPrice" placeholder="До" min="0">
+                </div>
+            </div>
+
+            <div class="sidebar-actions">
+                <button class="btn-wine" id="applyFilters">Применить</button>
+                <button class="btn-ghost" id="resetFilters">Сброс</button>
+            </div>
+        </aside>
+
+        <!-- Каталог -->
+        <section class="content">
+            <div class="product-grid" id="productGrid" aria-live="polite"></div>
+            <div class="pagination" id="pagination">
+                <button class="page-btn" id="prevPage" aria-label="Предыдущая страница">←</button>
+                <span id="pageInfo">Страница 1</span>
+                <button class="page-btn" id="nextPage" aria-label="Следующая страница">→</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальное окно добавления товара -->
+    <div class="modal-overlay" id="productModal" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal-close" id="closeModalBtn" aria-label="Закрыть окно">×</button>
+            <h2 id="modalTitle">Новый товар</h2>
+            <form id="addProductForm">
+                <label>Название
+                    <input type="text" id="newName" required>
+                </label>
+                <label>Описание
+                    <textarea id="newDescription" rows="2"></textarea>
+                </label>
+                <div class="form-row">
+                    <label>Цена ($)
+                        <input type="number" id="newPrice" min="0" step="0.01" required>
+                    </label>
+                    <label>Остаток (шт.)
+                        <input type="number" id="newStock" min="0" required>
+                    </label>
+                </div>
+                <label>Категория
+                    <select id="newCategory" required></select>
+                </label>
+                <button type="submit" class="btn-wine full">Сохранить</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
